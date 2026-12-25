@@ -619,6 +619,11 @@ body {
   background: linear-gradient(135deg, #2a9d8f, #264653);
 }
 
+.post-x-btn {
+  background: linear-gradient(135deg, #1b1f24, #000000);
+  border: 1px solid rgba(255, 224, 152, 0.45);
+}
+
 .red-btn {
   background: linear-gradient(135deg, #e63946, #d90429);
 }

@@ -404,6 +404,16 @@ class MerryMergeGame {
       link.click();
     });
 
+    document.getElementById('postToXBtn').addEventListener('click', () => {
+      this.audio.playClick();
+      const t = I18N[this.lang];
+      const item = ITEMS[this.maxUnlockedLevel];
+      const itemName = this.lang === 'zh' ? item.nameZh : item.nameEn;
+      const text = t.tweetTemplate(this.score, itemName, getFestiveTitle(this.score, this.lang));
+      const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(intentUrl, '_blank', 'noopener,noreferrer');
+    });
+
     document.getElementById('copyTweetBtn').addEventListener('click', async () => {
       this.audio.playClick();
       const t = I18N[this.lang];
@@ -487,6 +497,7 @@ class MerryMergeGame {
     // 弹窗文本
     document.getElementById('modalRestartBtn').textContent = t.playAgain;
     document.getElementById('downloadPosterBtn').textContent = t.downloadPoster;
+    document.getElementById('postToXBtn').textContent = t.postToX;
     document.getElementById('copyTweetBtn').textContent = t.copyTweet;
   }
 

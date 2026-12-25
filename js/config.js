@@ -208,13 +208,14 @@ export const I18N = {
     xmasTitle: '圣诞称号',
     playAgain: '再来一局',
     downloadPoster: '保存战绩海报 PNG',
-    copyTweet: '复制推特炫耀文案',
+    copyTweet: '复制文案',
+    postToX: '𝕏 直接发到 X',
     copied: '已复制！快去发推吧 🎉',
     noUses: '本局次数用完啦（合出大球可充能）',
     wandRefund: '每达到 1200 分自动充能 1 次道具！',
     posterFooter: '100% 本地开源 · 圣诞快乐 Merry Christmas!',
     tweetTemplate: (score, itemName, title) =>
-      `🎄 圣诞摸鱼停不下来！我在开源小游戏《合成大圣诞树》打出了 ${score} 分，合出了「${itemName}」，获得称号【${title}】！\n谁能比我先合出超级圣诞树？🎅✨\n#Christmas #IndieGame #OpenSource`,
+      `🎄 圣诞摸鱼停不下来！我在开源小游戏《合成大圣诞树》打出了 ${score} 分，合出了「${itemName}」，获得称号【${title}】！\n谁能比我先合出超级圣诞树？🎅✨\n🎮 在线秒玩：https://zt4013.github.io/merry-merge/\n#Christmas #IndieGame #OpenSource`,
   },
   en: {
     title: 'Merry Merge!',
@@ -251,13 +252,14 @@ export const I18N = {
     xmasTitle: 'FESTIVE RANK',
     playAgain: 'Play Again',
     downloadPoster: 'Save Share Card (PNG)',
-    copyTweet: 'Copy Post for X',
+    copyTweet: 'Copy Text',
+    postToX: '𝕏 Post to X',
     copied: 'Copied! Ready to post 🎉',
     noUses: 'Out of charges! Earn +1 every 1,200 pts',
     wandRefund: 'Bonus charge unlocked every 1,200 pts!',
     posterFooter: '100% Local & Open Source · Merry Christmas!',
     tweetTemplate: (score, itemName, title) =>
-      `🎄 Can't stop playing this cozy Christmas physics game! Scored ${score} in Merry Merge, unlocked "${itemName}" & earned the rank [${title}]!\nCan you merge the Mega Xmas Tree? 🎅✨\n#Christmas #IndieGame #OpenSource`,
+      `🎄 Can't stop playing this cozy Christmas physics game! Scored ${score} in Merry Merge, unlocked "${itemName}" & earned [${title}]!\nCan you merge the Mega Xmas Tree? 🎅✨\n🎮 Play free: https://zt4013.github.io/merry-merge/\n#Christmas #IndieGame #OpenSource`,
   },
 };
 

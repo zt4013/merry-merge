@@ -1,6 +1,6 @@
 // Merry Merge! 桌面单机版 Electron 入口（100% 本地离线、无外部联网请求）
 const path = require('node:path');
-const { app, BrowserWindow, Menu, session } = require('electron');
+const { app, BrowserWindow, Menu, session, shell } = require('electron');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -26,6 +26,14 @@ function createWindow() {
       details.url.startsWith('data:') ||
       details.url.startsWith('blob:');
     callback({ cancel: !allowed });
+  });
+
+  // 仅当用户主动点击「发到 X」时通过系统浏览器打开，其余外链一律拦截
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith('https://x.com/intent/tweet')) {
+      shell.openExternal(url);
+    }
+    return { action: 'deny' };
   });
 
   Menu.setApplicationMenu(null);

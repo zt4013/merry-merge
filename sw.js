@@ -1,6 +1,6 @@
 // Merry Merge! 100% 离线缓存 Service Worker（无网络请求、无遥测）
 
-const CACHE_NAME = 'merry-merge-offline-v2';
+const CACHE_NAME = 'merry-merge-offline-v3';
 const ASSETS = [
   './',
   './index.html',
