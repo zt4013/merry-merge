@@ -39,7 +39,7 @@ jobs:
             script: desktop:win
             artifact_glob: 'release/*.exe'
             allow_failure: false
-          - os: macos-14
+          - os: macos-15
             script: desktop:mac
             artifact_glob: 'release/*.dmg'
             allow_failure: true
@@ -118,6 +118,7 @@ jobs:
   publish-release:
     name: Publish GitHub Release
     needs: [standalone-html, desktop, android-apk]
+    if: ${{ !cancelled() && needs.standalone-html.result == 'success' && needs.android-apk.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
