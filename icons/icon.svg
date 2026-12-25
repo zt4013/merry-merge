@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2f35"/>
+      <stop offset="55%" stop-color="#15403b"/>
+      <stop offset="100%" stop-color="#2b1932"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#ffe066" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#58e892"/>
+      <stop offset="65%" stop-color="#1f9d55"/>
+      <stop offset="100%" stop-color="#0e5a2f"/>
+    </radialGradient>
+    <clipPath id="ballClip">
+      <circle cx="256" cy="264" r="188"/>
+    </clipPath>
+  </defs>
+
+  <!-- 圆角深冬背景 -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="264" r="230" fill="url(#aura)"/>
+
+  <!-- 飘雪小点 -->
+  <g fill="#ffffff" opacity="0.55">
+    <circle cx="88" cy="108" r="7"/>
+    <circle cx="424" cy="126" r="6"/>
+    <circle cx="104" cy="408" r="5"/>
+    <circle cx="418" cy="396" r="8"/>
+    <circle cx="386" cy="84" r="4"/>
+  </g>
+
+  <!-- 圣诞树球体主体 -->
+  <circle cx="256" cy="264" r="188" fill="url(#ball)" stroke="#0c3d22" stroke-width="10"/>
+
+  <!-- 球内花环与彩灯 -->
+  <g clip-path="url(#ballClip)">
+    <path d="M56 186 Q256 238 456 180" fill="none" stroke="#ffe066" stroke-width="13" stroke-linecap="round"/>
+    <path d="M56 322 Q256 378 456 314" fill="none" stroke="#ffe066" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="144" cy="196" r="17" fill="#ff4d5a"/>
+    <circle cx="366" cy="194" r="17" fill="#60d6ff"/>
+    <circle cx="132" cy="322" r="17" fill="#ffd166"/>
+    <circle cx="380" cy="324" r="17" fill="#ff73c6"/>
+    <circle cx="204" cy="382" r="16" fill="#60d6ff"/>
+    <circle cx="312" cy="382" r="16" fill="#ff4d5a"/>
+    <circle cx="256" cy="398" r="16" fill="#ffd166"/>
+    <!-- 顶部高光 -->
+    <ellipse cx="192" cy="176" rx="54" ry="28" transform="rotate(-28 192 176)" fill="#ffffff" opacity="0.28"/>
+  </g>
+
+  <!-- 树顶五角大金星 -->
+  <polygon points="256,88 271,126 312,128 280,154 290,194 256,172 222,194 232,154 200,128 241,126"
+           fill="#ffe066" stroke="#d98700" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- 可爱开心笑脸 -->
+  <g stroke="#fff9eb" stroke-width="14" stroke-linecap="round" fill="none">
+    <path d="M180 264 A26 26 0 0 1 224 264"/>
+    <path d="M288 264 A26 26 0 0 1 332 264"/>
+  </g>
+  <!-- 粉嫩腮红 -->
+  <ellipse cx="166" cy="292" rx="26" ry="15" fill="#ff82a0" opacity="0.72"/>
+  <ellipse cx="346" cy="292" rx="26" ry="15" fill="#ff82a0" opacity="0.72"/>
+  <!-- 甜笑大嘴 -->
+  <path d="M226 296 A30 28 0 0 0 286 296 Z" fill="#ff6b81" stroke="#fff9eb" stroke-width="10" stroke-linejoin="round"/>
+</svg>

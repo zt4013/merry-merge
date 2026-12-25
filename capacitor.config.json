@@ -1,0 +1,9 @@
+{
+  "appId": "com.merrymerge.christmas",
+  "appName": "Merry Merge",
+  "webDir": "web-dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#0b2429"
+  }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>🎄 合成大圣诞树 · Merry Merge!</title>
+  <meta name="description" content="超可爱 Q 弹物理圣诞合成单机小游戏！100% 本地离线、零遥测，合成你的超级圣诞树！" />
+  <meta name="theme-color" content="#0b2429" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Merry Merge" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 顶部圣诞呼吸彩灯串 -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span>
+    <span class="bulb b4"></span><span class="bulb b5"></span><span class="bulb b1"></span>
+    <span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+    <span class="bulb b5"></span><span class="bulb b1"></span><span class="bulb b2"></span>
+    <span class="bulb b3"></span><span class="bulb b4"></span><span class="bulb b5"></span>
+  </div>
+
+  <!-- 背景飘雪装饰 -->
+  <div class="bg-snow" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- 顶部标题与声音/语言栏 -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon">🎄</span>
+        <div>
+          <h1 id="gameTitle">合成大圣诞树</h1>
+          <p id="gameSubtitle">Merry Merge!</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button id="installBtn" class="pill-btn install-pill" type="button" hidden>
+          <span>📲</span><span id="installBtnText">安装单机版</span>
+        </button>
+        <div class="bgm-group">
+          <button id="bgmBtn" class="pill-btn bgm-toggle-btn" type="button">
+            <span>🎵</span><span id="bgmBtnText">音乐</span>
+          </button>
+          <button id="nextTrackBtn" class="pill-btn bgm-next-btn" type="button" aria-label="Next Track">
+            <span>⏭️</span><span id="trackBadge">1/5</span>
+          </button>
+        </div>
+        <button id="sfxBtn" class="pill-btn" type="button">
+          <span>🔔</span><span id="sfxBtnText">音效</span>
+        </button>
+        <button id="langBtn" class="pill-btn" type="button">EN</button>
+      </div>
+    </header>
+
+    <!-- 主舞台：左侧计分与道具 + 中间画布 + 右侧进化图鉴 -->
+    <section class="game-layout">
+      <!-- 左侧信息面板 -->
+      <aside class="side-panel left-panel">
+        <div class="glass-card score-card">
+          <div class="stat-block">
+            <span id="scoreLabel" class="stat-label">当前得分</span>
+            <strong id="scoreValue" class="stat-value">0</strong>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span id="bestLabel" class="stat-label">历史最高</span>
+            <strong id="bestValue" class="stat-value best">0</strong>
+          </div>
+          <div class="mini-stats-row">
+            <div class="mini-stat">
+              <span id="treesCountLabel">累计大树</span>
+              <strong>🎄 <span id="treesCountValue">0</span></strong>
+            </div>
+            <div class="mini-stat">
+              <span id="bestComboLabel">最高连击</span>
+              <strong>⚡ <span id="bestComboValue">x1</span></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card next-card">
+          <span id="nextLabel" class="stat-label">下一个</span>
+          <canvas id="nextCanvas" width="72" height="72"></canvas>
+        </div>
+
+        <div class="glass-card powerups-card">
+          <button id="shakeBtn" class="action-btn shake-btn" type="button">
+            <span class="btn-emoji">🎁</span>
+            <span id="shakeBtnText">摇一摇</span>
+            <span id="shakeCount" class="charge-badge">1</span>
+          </button>
+
+          <button id="wandBtn" class="action-btn wand-btn" type="button">
+            <span class="btn-emoji">🪄</span>
+            <span id="wandBtnText">魔法棒</span>
+            <span id="wandCount" class="charge-badge">1</span>
+          </button>
+
+          <div class="quick-row">
+            <button id="restartBtn" class="mini-btn" type="button">
+              <span>🔄</span><span id="restartBtnText">重开一局</span>
+            </button>
+            <button id="shareBtn" class="mini-btn share-highlight" type="button">
+              <span>📸</span><span id="shareBtnText">晒战绩海报</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 核心游戏盒画布 -->
+      <div class="stage-wrap">
+        <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+        <div id="wandBanner" class="wand-banner">点击盒子里任意小可爱来消除</div>
+        <canvas id="gameCanvas" class="game-canvas" width="440" height="620"></canvas>
+        <p id="controlsHint" class="controls-hint">
+          鼠标 / 触屏拖动瞄准，点击松手落下 · 支持方向键与空格
+        </p>
+      </div>
+
+      <!-- 右侧进化图鉴 -->
+      <aside class="side-panel right-panel">
+        <div class="glass-card evo-card">
+          <h2 id="evoTitle" class="panel-heading">进化图鉴</h2>
+          <div id="evolutionStrip" class="evo-grid"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- 战绩海报与结束弹窗 -->
+  <div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="modalTitle">礼盒装满啦！</h2>
+      <p id="modalSub" class="modal-sub">圣诞快乐！看看你的圣诞战绩 🎄</p>
+      <div class="poster-frame">
+        <img id="posterPreview" alt="Christmas Score Card" />
+      </div>
+      <div class="modal-actions">
+        <button id="downloadPosterBtn" class="primary-btn gold-btn" type="button">
+          保存战绩海报 PNG
+        </button>
+        <button id="copyTweetBtn" class="primary-btn x-btn" type="button">
+          复制推特炫耀文案
+        </button>
+        <button id="modalRestartBtn" class="primary-btn red-btn" type="button">
+          再来一局
+        </button>
+        <button id="modalCloseBtn" class="mini-btn" type="button">
+          继续玩
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

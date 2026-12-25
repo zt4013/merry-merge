@@ -1,0 +1,72 @@
+{
+  "name": "merry-merge",
+  "version": "1.0.0",
+  "description": "合成大圣诞树 (Merry Merge!) — 100% 本地离线、零遥测的开源圣诞物理合成单机小游戏",
+  "main": "desktop/main.js",
+  "license": "MIT",
+  "scripts": {
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "build:web": "node scripts/prepare-web.mjs",
+    "desktop:dev": "electron .",
+    "desktop:win": "electron-builder --win",
+    "desktop:mac": "electron-builder --mac",
+    "desktop:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.merrymerge.christmas",
+    "productName": "Merry Merge",
+    "copyright": "Copyright © 2026 Merry Merge Contributors",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/main.js",
+      "index.html",
+      "manifest.webmanifest",
+      "sw.js",
+      "css/**/*",
+      "js/**/*",
+      "icons/**/*"
+    ],
+    "win": {
+      "icon": "icons/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "MerryMerge-Windows-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "icon": "icons/icon-512.png",
+      "category": "public.app-category.puzzle-games",
+      "identity": null,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        }
+      ],
+      "artifactName": "MerryMerge-macOS-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "icons/icon-512.png",
+      "category": "Game",
+      "target": ["AppImage"],
+      "artifactName": "MerryMerge-Linux-${arch}.${ext}"
+    }
+  }
+}

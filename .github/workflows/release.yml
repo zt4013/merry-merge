@@ -1,0 +1,149 @@
+name: Build & Release All Platforms (Offline HTML + Win/Mac/Linux + Android)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag name (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  standalone-html:
+    name: Build Standalone Offline HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run build:standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: standalone-html
+          path: dist/MerryMerge-Offline.html
+
+  desktop:
+    name: Build Desktop (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            script: desktop:win
+            artifact_glob: 'release/*.exe'
+          - os: macos-latest
+            script: desktop:mac
+            artifact_glob: 'release/*.dmg'
+          - os: ubuntu-latest
+            script: desktop:linux
+            artifact_glob: 'release/*.AppImage'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install desktop dependencies
+        run: npm install
+      - name: Build desktop package
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npm run ${{ matrix.script }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: ${{ matrix.artifact_glob }}
+
+  android-apk:
+    name: Build Android APK (Open-Source Self-Signed)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - name: Prepare web assets
+        run: npm run build:web
+      - name: Add Capacitor Android project
+        run: |
+          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap add android
+          npx cap sync android
+      - name: Copy app icons to Android mipmap
+        run: |
+          for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p "android/app/src/main/res/$d"
+            cp icons/icon-192.png "android/app/src/main/res/$d/ic_launcher.png"
+            cp icons/icon-192.png "android/app/src/main/res/$d/ic_launcher_round.png"
+          done
+      - name: Build & self-sign Release APK
+        run: |
+          cd android
+          ./gradlew assembleRelease
+          keytool -genkey -v -keystore release.keystore -alias merrymerge \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass merrymerge -keypass merrymerge \
+            -dname "CN=Merry Merge, OU=OpenSource, O=MerryMerge, L=NorthPole, S=Arctic, C=US"
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools"/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -v 4 \
+            app/build/outputs/apk/release/app-release-unsigned.apk \
+            app/build/outputs/apk/release/app-release-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks release.keystore \
+            --ks-key-alias merrymerge \
+            --ks-pass pass:merrymerge \
+            --key-pass pass:merrymerge \
+            --out ../MerryMerge-Android.apk \
+            app/build/outputs/apk/release/app-release-aligned.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: MerryMerge-Android.apk
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [standalone-html, desktop, android-apk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            echo "name=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${{ inputs.release_tag }}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: "🎄 Merry Merge! ${{ steps.tag.outputs.name }}"
+          generate_release_notes: true
+          body: |
+            ## 🎄 合成大圣诞树 · Merry Merge! (100% 本地离线开源单机版)
+
+            不设排行榜、无联网请求、零遥测、支持中英双语与自动存档断点续玩！
+
+            ### 📦 全平台下载指南 / Downloads
+            - **全平台万能单文件 (`MerryMerge-Offline.html`)**：仅 ~50KB，断网双击浏览器即玩（Win / Mac / Linux / 手机通用）
+            - **Windows**：下载 `Portable.exe`（免安装绿色单机）或 `nsis.exe`（安装包）
+            - **macOS**：下载对应芯片的 `.dmg`（Apple Silicon 选 `arm64`，Intel 选 `x64`；开源软件无付费公证，首次打开请右键 → 打开）
+            - **Linux**：下载 `.AppImage`，赋予可执行权限（`chmod +x`）直接运行
+            - **Android**：下载 `MerryMerge-Android.apk` 离线安装（开源自签名，系统会提示允许安装未知来源一次）
+            - **iOS / iPadOS**：在 Safari 打开 GitHub Pages 网页版 → 点击分享 → **添加到主屏幕**，免签名永不过期全屏离线单机畅玩！
+          files: artifacts/*
